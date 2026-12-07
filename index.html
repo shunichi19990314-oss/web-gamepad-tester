@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Gamepad Tester — test controllers in your browser</title>
+<meta name="description" content="Test any gamepad in your browser: live buttons, sticks, deadzone calibration, rumble test, input recording and export. No install.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎮 Web Gamepad Tester</h1>
+  <p class="sub">Test any controller in your browser — Gamepad API, no install, no upload.</p>
+  <p id="status" class="status">Waiting for a gamepad…</p>
+  <p id="pad-info" class="pad-info"></p>
+</header>
+
+<main>
+  <section class="controls">
+    <label>Deadzone
+      <input id="deadzone" type="range" min="0" max="0.5" step="0.01" value="0.15">
+      <span id="deadzone-val">0.15</span>
+    </label>
+    <button id="sim-btn">Start simulator</button>
+    <button id="rumble-btn">Test rumble</button>
+    <button id="record-btn">Start recording</button>
+    <button id="export-json">Export JSON</button>
+    <button id="export-csv">Export CSV</button>
+  </section>
+
+  <section>
+    <h2>Buttons</h2>
+    <div id="buttons" class="buttons"></div>
+    <p class="hint">Press any button on your controller. Standard mapping labels (A/B/X/Y, LB/RB, D-Pad…) are shown when the browser reports one.</p>
+  </section>
+
+  <section>
+    <h2>Axes</h2>
+    <div id="axes" class="axes"></div>
+    <div id="sticks" class="sticks">
+      <div class="stick"><div class="stick-dot"></div><span>Left stick</span></div>
+      <div class="stick"><div class="stick-dot"></div><span>Right stick</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Event log <button id="clear-log" class="small">Clear</button></h2>
+    <ul id="log" class="log"></ul>
+  </section>
+
+  <section>
+    <h2>How to use</h2>
+    <ol>
+      <li>Connect a controller (USB or Bluetooth) and press any button — the browser will detect it.</li>
+      <li>Move the sticks and press buttons to see live values. The shaded band on each axis bar is the deadzone.</li>
+      <li>Use <strong>Test rumble</strong> to check the vibration actuator (dual-rumble, 500 ms).</li>
+      <li>Record a session and export it as JSON or CSV for bug reports and regression checks.</li>
+      <li>No controller handy? <strong>Start simulator</strong> drives a virtual gamepad so you can try the UI.</li>
+    </ol>
+    <p class="hint">Privacy: everything runs locally in your browser. No gamepad data ever leaves your device.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/shunichi19990314-oss/web-gamepad-tester">Source on GitHub</a> · MIT License</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
