@@ -1,0 +1,1 @@
+{"description":"Test any gamepad in your browser — live buttons, sticks, deadzone calibration, rumble test, input recording and JSON/CSV export","license":"MIT","name":"web-gamepad-tester","private":true,"scripts":{"test":"node --test tests/*.test.js"},"type":"module","version":"1.0.0"}
